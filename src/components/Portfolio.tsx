@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { CATEGORY_LABELS, PROJECTS, type Category, type Project } from "../content";
+import Artwork from "./Artwork";
 import {
   IconArrowRight,
   IconChevronLeft,
@@ -93,15 +94,15 @@ function Lightbox({
 
         {/* Visuel */}
         <div className="relative overflow-hidden bg-navy-950">
-          <motion.img
+          <motion.div
             key={p.id}
-            src={p.image}
-            alt={p.alt}
-            className="h-60 w-full object-cover sm:h-80 lg:h-full lg:min-h-[500px]"
+            className="h-60 w-full sm:h-80 lg:h-full lg:min-h-[500px]"
             initial={{ opacity: 0, x: reduced ? 0 : 34 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-          />
+          >
+            <Artwork id={p.art} className="h-full w-full" label={p.alt} />
+          </motion.div>
           <span className="absolute bottom-3 left-4 bg-navy-950/70 px-2 py-1 font-mono text-[10px] tracking-[0.2em] text-navy-200">
             {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
           </span>
@@ -254,13 +255,10 @@ export default function Portfolio() {
                 className="group relative block w-full overflow-hidden border border-white/10 bg-navy-900 text-left"
               >
                 <div className={`w-full overflow-hidden ${p.aspect}`}>
-                  <img
-                    src={p.image}
-                    alt={p.alt}
-                    loading="lazy"
-                    width={1200}
-                    height={900}
-                    className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
+                  <Artwork
+                    id={p.art}
+                    label={p.alt}
+                    className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.06]"
                   />
                 </div>
 

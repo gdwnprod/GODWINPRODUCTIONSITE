@@ -2,6 +2,8 @@
    Contenu éditorial du site Godwin Production
    ============================================================ */
 
+import type { ArtId } from "./components/Artwork";
+
 export type Category = "video" | "graphisme" | "animation";
 
 export interface Project {
@@ -13,7 +15,7 @@ export interface Project {
   client: string;
   service: string;
   description: string;
-  image: string;
+  art: ArtId;
   alt: string;
   aspect: string; // classes Tailwind de ratio
 }
@@ -23,25 +25,6 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   graphisme: "Graphisme",
   animation: "Animation 2D",
 };
-
-const IMG = {
-  studio:
-    "https://image.qwenlm.ai/generated-images/30b84acd-9630-42bf-ae57-a6adaedf1d02/_result.png",
-  filmHorizon:
-    "https://image.qwenlm.ai/generated-images/f94aa021-3a1d-420c-af82-69a853f972cf/_result.png",
-  filmNuit:
-    "https://image.qwenlm.ai/generated-images/47a17846-206c-4141-ba15-0b91bf7db416/_result.png",
-  brandKanso:
-    "https://image.qwenlm.ai/generated-images/10a35228-7ce1-4065-a78d-9cb48427ab85/_result.png",
-  posterLumiere:
-    "https://image.qwenlm.ai/generated-images/6ce02833-bd8e-451f-8402-cf3f96bd7a29/_result.png",
-  animMilo:
-    "https://image.qwenlm.ai/generated-images/1f18f5b1-49e1-4ce9-aa3f-ccb6e9a8408d/_result.png",
-  animSolaris:
-    "https://image.qwenlm.ai/generated-images/34f24556-6cb1-48a0-b506-7d9787f39006/_result.png",
-};
-
-export const STUDIO_IMAGE = IMG.studio;
 
 export const PROJECTS: Project[] = [
   {
@@ -54,7 +37,7 @@ export const PROJECTS: Project[] = [
     service: "Réalisation, captation, étalonnage",
     description:
       "Un film corporate de 3 minutes pour incarner la vision d'un groupe industriel en pleine transformation. Tournage sur deux sites, direction artistique chaleureuse et étalonnage signature aux accents dorés.",
-    image: IMG.filmHorizon,
+    art: "horizon",
     alt: "Équipe de tournage sur le plateau du film corporate Horizon",
     aspect: "aspect-[4/3]",
   },
@@ -68,7 +51,7 @@ export const PROJECTS: Project[] = [
     service: "Captation live, montage, sound design",
     description:
       "Aftermovie officiel du festival : 40 000 spectateurs, 6 caméras, un montage rythmé au BPM des sets. Plus de 800 000 vues cumulées en dix jours sur les réseaux du festival.",
-    image: IMG.filmNuit,
+    art: "nuit",
     alt: "Foule en silhouette sous les projecteurs dorés du festival",
     aspect: "aspect-[16/10]",
   },
@@ -82,7 +65,7 @@ export const PROJECTS: Project[] = [
     service: "Logo, charte, papeterie, packaging",
     description:
       "Identité complète pour une maison de thé contemporaine : monogramme géométrique, système graphique décliné sur papeterie, packagings et signalétique. Un équilibre entre rigueur et chaleur artisanale.",
-    image: IMG.brandKanso,
+    art: "kanso",
     alt: "Papeterie et cartes de visite Kanso disposées en flat lay",
     aspect: "aspect-square",
   },
@@ -96,7 +79,7 @@ export const PROJECTS: Project[] = [
     service: "Direction artistique, print, affichage urbain",
     description:
       "Série d'affiches pour la 12ᵉ édition du festival : typographie expressive, formes découpées et palette marine & or déclinée en 14 formats, du mupi à la toile grand format.",
-    image: IMG.posterLumiere,
+    art: "lumiere",
     alt: "Série d'affiches dorées du Festival Lumière accrochées au mur",
     aspect: "aspect-[3/4]",
   },
@@ -110,7 +93,7 @@ export const PROJECTS: Project[] = [
     service: "Scénario, animation 2D, compositing",
     description:
       "Court-métrage d'animation 2D de 6 minutes, sélectionné dans 4 festivals. Un conte nocturne sur la transmission, animé image par image avec des textures granuleuses et une lumière signature.",
-    image: IMG.animMilo,
+    art: "milo",
     alt: "Personnage animé face à un phare lumineux dans la nuit étoilée",
     aspect: "aspect-[16/10]",
   },
@@ -124,7 +107,7 @@ export const PROJECTS: Project[] = [
     service: "Character design, animation, motion design",
     description:
       "Développement visuel et animation de la saison 1 d'une série jeunesse spatiale : 26 épisodes, univers vectoriel texturé, générique en motion design et kit de personnages complet.",
-    image: IMG.animSolaris,
+    art: "solaris",
     alt: "Illustration animée d'une fusée orbitant une planète dorée",
     aspect: "aspect-square",
   },

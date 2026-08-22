@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { Component, useEffect, useState, type ReactNode } from "react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -16,6 +16,50 @@ import { BackToTop, CustomCursor, ScrollProgress } from "./components/Cursor";
    Processus → Contact → Footer
    ============================================================ */
 
+/* ---------- Filet de sécurité : jamais d'écran blanc ---------- */
+
+class ErrorBoundary extends Component<{ children: ReactNode }, { error: Error | null }> {
+  state = { error: null as Error | null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="flex min-h-screen flex-col items-center justify-center bg-navy-950 px-6 text-center">
+          <svg viewBox="0 0 64 64" className="h-16 w-16" aria-hidden="true">
+            <path
+              d="M50.8 18.8 A23 23 0 1 0 50.8 45.2"
+              fill="none"
+              stroke="#F2F6FB"
+              strokeWidth="5"
+              strokeLinecap="round"
+            />
+            <path d="M37 24 L37 40 L53 32 Z" fill="#E8A838" />
+          </svg>
+          <h1 className="mt-6 font-display text-2xl font-bold text-ink">
+            Un incident de plateau…
+          </h1>
+          <p className="mt-3 max-w-sm text-sm leading-relaxed text-navy-200">
+            Quelque chose a interrompu le rendu. Rechargez la page — si le problème
+            persiste, écrivez-nous à hello@godwinproduction.com.
+          </p>
+          <button
+            type="button"
+            onClick={() => window.location.reload()}
+            className="mt-8 bg-gold-500 px-7 py-3.5 font-display text-sm font-bold uppercase tracking-[0.14em] text-navy-950 transition-colors hover:bg-gold-400"
+          >
+            Recharger la page
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
+
 export default function App() {
   const [ready, setReady] = useState(false);
 
@@ -27,8 +71,14 @@ export default function App() {
     };
   }, [ready]);
 
+  /* Garde-fou : le preloader ne peut jamais bloquer l'accès au site */
+  useEffect(() => {
+    const t = window.setTimeout(() => setReady(true), 5000);
+    return () => clearTimeout(t);
+  }, []);
+
   return (
-    <>
+    <ErrorBoundary>
       {/* Lien d'évitement (accessibilité clavier) */}
       <a
         href="#main"
@@ -56,6 +106,6 @@ export default function App() {
 
       <Footer />
       <BackToTop />
-    </>
+    </ErrorBoundary>
   );
 }

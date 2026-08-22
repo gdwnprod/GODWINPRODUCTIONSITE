@@ -6,7 +6,8 @@ import {
   useTransform,
   type Variants,
 } from "framer-motion";
-import { MARQUEE_ITEMS, STUDIO_IMAGE } from "../content";
+import { MARQUEE_ITEMS } from "../content";
+import { StudioArt } from "./Artwork";
 import { IconArrowRight, IconPlay, IconSpark, Logo, Magnetic } from "./ui";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -237,13 +238,9 @@ function MonitorCard() {
           ))}
         </div>
         <div className="relative overflow-hidden">
-          <img
-            src={STUDIO_IMAGE}
-            alt="Plateau de tournage du studio Godwin Production"
-            className={`h-44 w-full object-cover ${reduced ? "" : "kenburns"}`}
-            width={1500}
-            height={1000}
-          />
+          <div className={`h-44 w-full ${reduced ? "" : "kenburns"}`}>
+            <StudioArt className="h-full w-full" label="Plateau de tournage du studio Godwin Production" />
+          </div>
           <span className="absolute left-3 top-3 flex items-center gap-1.5 font-mono text-[10px] tracking-[0.2em] text-ink">
             <span className="rec-pulse inline-block h-2 w-2 rounded-full bg-gold-500" />
             REC

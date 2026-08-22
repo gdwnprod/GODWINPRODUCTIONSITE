@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { STATS, STUDIO_IMAGE } from "../content";
+import { STATS } from "../content";
+import { StudioArt } from "./Artwork";
 import { Counter, IconSpark, Reveal, SectionHeading } from "./ui";
 
 /* ============================================================
@@ -41,15 +42,15 @@ export default function About() {
                 aria-hidden="true"
               />
               <div ref={imgRef} className="relative overflow-hidden">
-                <motion.img
-                  src={STUDIO_IMAGE}
-                  alt="Les coulisses du studio : caméra cinéma et lumières tungstène"
-                  className="h-[400px] w-full scale-110 object-cover sm:h-[480px] lg:h-[540px]"
+                <motion.div
+                  className="h-[400px] w-full scale-110 sm:h-[480px] lg:h-[540px]"
                   style={{ y: reduced ? undefined : imgY }}
-                  loading="lazy"
-                  width={1500}
-                  height={1000}
-                />
+                >
+                  <StudioArt
+                    className="h-full w-full"
+                    label="Les coulisses du studio : caméra cinéma et lumières tungstène"
+                  />
+                </motion.div>
                 <div
                   className="absolute inset-0 bg-gradient-to-t from-navy-950/45 via-transparent to-transparent"
                   aria-hidden="true"
